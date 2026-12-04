@@ -26,7 +26,34 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  await supabase.auth.getUser();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  // /admin alt sayfaları yalnızca admin rolündekilere açık.
+  // /admin'in kendisi giriş formunu gösterdiği için serbest bırakılır.
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/admin/")) {
+    let isAdmin = false;
+    if (user) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data: profile } = await (supabase as any)
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .single();
+      isAdmin = profile?.role === "admin";
+    }
+
+    if (!isAdmin) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin";
+      url.search = "";
+      const redirectResponse = NextResponse.redirect(url);
+      supabaseResponse.cookies.getAll().forEach((cookie) =>
+        redirectResponse.cookies.set(cookie)
+      );
+      return redirectResponse;
+    }
+  }
 
   return supabaseResponse;
 }
