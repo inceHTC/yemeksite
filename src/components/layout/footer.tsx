@@ -35,7 +35,7 @@ const COMPANY_LINKS = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-muted/30 mt-16">
-      <div className="container mx-auto px-4 py-12 max-w-7xl">
+      <div className="container mx-auto px-4 pt-12 pb-24 sm:py-12 max-w-7xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           {/* Marka */}
           <div className="space-y-3">
@@ -138,9 +138,24 @@ export function Footer() {
             İçeriklerimizi kullanmak için{" "}
             <a href="/iletisim" className="underline hover:text-foreground transition-colors">iletişime geçin</a>.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
             <p>© {new Date().getFullYear()} Tok Bebek. Tüm hakları saklıdır.</p>
             <p>Türkiye&apos;nin bebek beslenmesi platformu 🇹🇷</p>
+            <div className="flex items-center gap-2">
+              <span>Tasarım ve geliştirme:</span>
+              <a
+                href="https://butiqyazilim.com.tr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Butiq Yazılım"
+                className="inline-flex items-baseline text-base font-extrabold leading-none tracking-[-0.5px] no-underline"
+                style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+              >
+                <span className="text-[#111111]">butiq</span>
+                <span className="mx-px text-[#ffd700]">.</span>
+                <span className="font-normal text-[#111111]/70">yazılım</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
